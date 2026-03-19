@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Deepfake Detector | Premium AI Analysis</title>
+    <!-- Google Fonts: Poppins for modern, tech feel -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Background Canvas -->
+    <canvas id="bgCanvas"></canvas>
+
+    <!-- Cinematic Focal Element (AI Core) -->
+    <div class="focal-ai-core" id="focalElement">
+        <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+            <!-- Shape 1: Neural Network (Top) -->
+            <g id="shape-network" class="morph-layer" style="opacity: 1;">
+                <path d="M50,50 L100,20 L150,50 L170,100 L150,150 L100,180 L50,150 L30,100 Z"
+                    stroke="rgba(0,240,255,0.3)" stroke-width="1" fill="none" />
+                <line x1="100" y1="20" x2="100" y2="100" stroke="rgba(0,240,255,0.5)" stroke-width="1" />
+                <line x1="50" y1="50" x2="150" y2="150" stroke="rgba(0,240,255,0.5)" stroke-width="1" />
+                <line x1="150" y1="50" x2="50" y2="150" stroke="rgba(0,240,255,0.5)" stroke-width="1" />
+                <circle cx="100" cy="100" r="10" fill="var(--neon-blue)" opacity="0.8" filter="blur(2px)" />
+                <circle cx="100" cy="20" r="4" fill="#fff" />
+                <circle cx="50" cy="50" r="4" fill="#fff" />
+                <circle cx="150" cy="50" r="4" fill="#fff" />
+                <circle cx="170" cy="100" r="4" fill="#fff" />
+                <circle cx="150" cy="150" r="4" fill="#fff" />
+                <circle cx="100" cy="180" r="4" fill="#fff" />
+                <circle cx="50" cy="150" r="4" fill="#fff" />
+                <circle cx="30" cy="100" r="4" fill="#fff" />
+            </g>
+
+            <!-- Shape 2: Digital Sphere -->
+            <g id="shape-sphere" class="morph-layer" style="opacity: 0;">
+                <ellipse cx="100" cy="100" rx="80" ry="80" stroke="var(--neon-purple)" stroke-dasharray="8 8"
+                    stroke-width="1.5" fill="none" />
+                <ellipse cx="100" cy="100" rx="80" ry="30" stroke="var(--neon-purple)" stroke-width="1" fill="none"
+                    opacity="0.6" />
+                <ellipse cx="100" cy="100" rx="30" ry="80" stroke="var(--neon-blue)" stroke-width="1" fill="none"
+                    opacity="0.6" />
+                <path d="M20,100 Q100,0 180,100 Q100,200 20,100" stroke="var(--neon-pink)" stroke-width="1" fill="none"
+                    opacity="0.5" />
+            </g>
+
+            <!-- Shape 3: Wave Mesh -->
+            <g id="shape-wave" class="morph-layer" style="opacity: 0;">
+                <path d="M20,100 Q60,50 100,100 T180,100" stroke="var(--neon-blue)" stroke-width="2" fill="none" />
+                <path d="M20,80 Q60,30 100,80 T180,80" stroke="var(--neon-pink)" stroke-width="1.5" fill="none"
+                    opacity="0.7" />
+                <path d="M20,120 Q60,70 100,120 T180,120" stroke="var(--neon-purple)" stroke-width="1.5" fill="none"
+                    opacity="0.7" />
+                <path d="M20,60 Q60,10 100,60 T180,60" stroke="rgba(255,255,255,0.3)" stroke-width="1" fill="none" />
+                <path d="M20,140 Q60,90 100,140 T180,140" stroke="rgba(255,255,255,0.3)" stroke-width="1" fill="none" />
+            </g>
+
+            <!-- Shape 4: AI Core -->
+            <g id="shape-core" class="morph-layer" style="opacity: 0;">
+                <circle cx="100" cy="100" r="75" stroke="var(--neon-blue)" stroke-width="0.5" stroke-dasharray="2 4"
+                    fill="none" />
+                <circle cx="100" cy="100" r="50" stroke="var(--neon-purple)" stroke-width="2" stroke-dasharray="15 5"
+                    fill="none" />
+                <circle cx="100" cy="100" r="25" stroke="var(--neon-pink)" stroke-width="3" fill="none" opacity="0.8" />
+                <circle cx="100" cy="100" r="10" fill="#fff" filter="blur(3px)" />
+                <circle cx="100" cy="100" r="4" fill="#fff" />
+            </g>
+        </svg>
+    </div>
+
+    <!-- Background Elements -->
+    <div class="bg-gradient-1"></div>
+    <div class="bg-gradient-2"></div>
+    <div class="bg-grid"></div>
+
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+        <div class="container nav-container">
+            <a href="#" class="logo">
+                <div class="logo-icon">
+                    <i class="fa-solid fa-microchip"></i>
+                </div>
+                <span>Deepfake <span class="text-neon">AI</span></span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#hero" class="nav-link">Home</a></li>
+                <li><a href="#features" class="nav-link">Features</a></li>
+                <li><a href="#detect" class="nav-link">Detect AI</a></li>
+                <li><a href="#how-it-works" class="nav-link">How it Works</a></li>
+            </ul>
+            <div class="nav-actions">
+                <a href="#detect" class="btn btn-sm btn-outline-neon">Launch App</a>
+            </div>
+            <button class="menu-toggle"><i class="fa-solid fa-bars"></i></button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero" style="position: relative;">
+        <!-- Floating Elements -->
+        <div class="floating-element floating-1"></div>
+        <div class="floating-element floating-2"></div>
+        <div class="floating-element floating-3"></div>
+
+        <div class="container hero-container">
+            <div class="hero-content slide-up-anim">
+                <div class="badge">🔥 Next-Gen AI Technology</div>
+                <h1 class="hero-title">
+                    Detect Fake Media<br>
+                    <span class="text-gradient">Instantly.</span>
+                </h1>
+                <p class="hero-subtitle">
+                    Advanced neural networks designed to detect AI-generated and manipulated images, videos, and audio
+                    with unmatched precision.
+                </p>
+                <div class="hero-buttons">
+                    <a href="#detect" class="btn btn-primary btn-glow">Get Started</a>
+                    <a href="#how-it-works" class="btn btn-secondary">
+                        <i class="fa-solid fa-play"></i> Watch Demo
+                    </a>
+                </div>
+            </div>
+
+            <div class="hero-visuals fade-in-anim">
+                <div class="glass-card main-hero-card">
+                    <div class="scanning-wrapper">
+                        <div class="scan-line"></div>
+                        <img src="https://source.unsplash.com/random/400x400/?portrait,cyberpunk" alt="AI Scan Target"
+                            class="hero-image placeholder-img">
+                        <div class="scan-overlay">
+                            <div class="focus-corners"></div>
+                            <div class="ai-status">
+                                <i class="fa-solid fa-circle-notch fa-spin"></i> Analyzing...
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features section">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2 class="section-title">Comprehensive <span class="text-gradient">Detection</span></h2>
+                <p class="section-desc">Our AI models are trained on millions of synthetic media samples to identify
+                    anomalies invisible to the human eye.</p>
+            </div>
+
+            <div class="features-grid">
+                <!-- Card 1 -->
+                <div class="feature-card glass-panel reveal">
+                    <div class="icon-box icon-image">
+                        <i class="fa-solid fa-image"></i>
+                    </div>
+                    <h3>Image Detection</h3>
+                    <p>Detects Midjourney, DALL-E, and Stable Diffusion generations by analyzing pixel-level metadata
+                        and noise consistencies.</p>
+                </div>
+                <!-- Card 2 -->
+                <div class="feature-card glass-panel reveal" style="transition-delay: 100ms;">
+                    <div class="icon-box icon-video">
+                        <i class="fa-solid fa-video"></i>
+                    </div>
+                    <h3>Video Detection</h3>
+                    <p>Identifies deepfake faceswaps and lip-sync anomalies by examining temporal frame coherence and
+                        unnatural blending.</p>
+                </div>
+                <!-- Card 3 -->
+                <div class="feature-card glass-panel reveal" style="transition-delay: 200ms;">
+                    <div class="icon-box icon-audio">
+                        <i class="fa-solid fa-microphone-lines"></i>
+                    </div>
+                    <h3>Audio Detection</h3>
+                    <p>Analyzes spectral frequencies to detect AI voice cloning, unnatural breathing patterns, and
+                        synthesized vocal tracts.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Upload Section -->
+    <section id="detect" class="upload-tool section relative">
+        <div class="container tool-container reveal">
+            <div class="glass-container main-app-window">
+                <div class="app-header">
+                    <h2>AI Deepfake Analyzer</h2>
+                    <div class="window-controls">
+                        <span></span><span></span><span></span>
+                    </div>
+                </div>
+
+                <div class="app-body">
+                    <div class="tabs">
+                        <button class="tab-btn active" data-type="image">
+                            <i class="fa-solid fa-image"></i> Image
+                        </button>
+                        <button class="tab-btn" data-type="video">
+                            <i class="fa-solid fa-video"></i> Video
+                        </button>
+                        <button class="tab-btn" data-type="audio">
+                            <i class="fa-solid fa-wave-square"></i> Audio
+                        </button>
+                    </div>
+
+                    <div class="upload-scan-line"></div>
+                    <div class="upload-zone" id="dropZone">
+                        <!-- Camera focus brackets -->
+                        <div class="focus-bracket top-left"></div>
+                        <div class="focus-bracket top-right"></div>
+                        <div class="focus-bracket bottom-left"></div>
+                        <div class="focus-bracket bottom-right"></div>
+                        
+                        <!-- Inner grid/noise -->
+                        <div class="upload-bg-grid"></div>
+
+                        <input type="file" id="fileInput" hidden accept="image/*">
+                        <div class="upload-content">
+                            <div class="upload-icon-wrapper">
+                                <i class="fa-solid fa-expand upload-icon-bg"></i>
+                                <i class="fa-solid fa-cloud-arrow-up" id="uploadIcon"></i>
+                            </div>
+                            <h3 id="uploadTitle">Drag & Drop File Here</h3>
+                            <p>or click to browse</p>
+                            <span class="file-limits" id="fileLimits">Supported: JPG, PNG, WEBP (Max 10MB)</span>
+                        </div>
+                    </div>
+
+                    <div class="file-preview hidden" id="filePreview">
+                        <div class="file-info-badge">
+                            <i class="fa-solid fa-file-image" id="previewIcon"></i>
+                            <span id="fileName">image_sample.jpg</span>
+                            <i class="fa-solid fa-circle-check success-check-anim hidden" id="successCheck"></i>
+                        </div>
+                        <button class="btn-icon" id="removeFile" title="Remove File">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                    </div>
+
+                    <div class="action-bar">
+                        <button class="btn btn-primary btn-block btn-glow disabled" id="analyzeBtn">
+                            <i class="fa-solid fa-magnifying-glass"></i> Analyze Media
+                        </button>
+                    </div>
+
+                    <!-- Analyzing State (Minimalist) -->
+                    <div class="loading-state hidden" id="loadingState">
+                        <div class="scan-container-minimal glass-panel">
+                            <div class="minimal-scan-line"></div>
+                            <div class="minimal-scan-overlay"></div>
+                            
+                            <div class="scan-content-minimal">
+                                <i class="fa-solid fa-microchip scan-icon-pulse"></i>
+                                <h3 class="analyzing-text">Analyzing...</h3>
+                                <p class="status-msg-minimal" id="statusMsg">Extracting metadata layers</p>
+                                
+                                <div class="progress-bar-container">
+                                    <div class="progress-bar" id="scanProgressBar"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="result-state hidden" id="resultState">
+                        <div class="result-card glass-panel" id="resultCard">
+                            <div class="result-header fade-up-delay-1">
+                                <div class="result-icon">
+                                    <i class="fa-solid fa-check" id="resultIconGraphic"></i>
+                                </div>
+                                <h3 id="resultTitle">Real Media</h3>
+                                <p id="resultDesc">No AI manipulation detected.</p>
+                            </div>
+
+                            <div class="metrics-container fade-up-delay-2">
+                                <div class="metric-box box-circ">
+                                    <h4 class="metric-label">Confidence</h4>
+                                    <div class="circ-wrapper">
+                                        <svg viewBox="0 0 100 100" class="circ-svg">
+                                            <defs>
+                                                <linearGradient id="circGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                                    <stop offset="0%" stop-color="var(--neon-blue)" />
+                                                    <stop offset="100%" stop-color="var(--neon-purple)" />
+                                                </linearGradient>
+                                            </defs>
+                                            <circle class="circ-bg" cx="50" cy="50" r="45"></circle>
+                                            <circle class="circ-progress" id="circProgress" cx="50" cy="50" r="45">
+                                            </circle>
+                                        </svg>
+                                        <div class="circ-value text-gradient" id="confidenceText">0%</div>
+                                    </div>
+                                </div>
+
+                                <div class="metric-box box-horiz">
+                                    <div class="horiz-info">
+                                        <h4 class="metric-label">Model Accuracy</h4>
+                                        <span class="horiz-value text-gradient" id="accuracyText">0%</span>
+                                    </div>
+                                    <div class="horiz-bar-wrapper">
+                                        <div class="horiz-bar-fill" id="accuracyFill"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <button class="btn btn-outline-neon btn-glow mt-4 fade-up-delay-3" id="resetBtn">
+                                <i class="fa-solid fa-rotate-right"></i> Try Another File
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section id="how-it-works" class="how-it-works section">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2 class="section-title">How It <span class="text-gradient">Works</span></h2>
+            </div>
+
+            <div class="timeline hide-scrollbar">
+                <div class="timeline-item reveal">
+                    <div class="timeline-marker">1</div>
+                    <div class="timeline-content glass-panel">
+                        <h3>Upload Your Media</h3>
+                        <p>Securely upload suspected images, videos, or audio directly to our local client interface.
+                        </p>
+                    </div>
+                </div>
+                <div class="timeline-connector reveal"></div>
+                <div class="timeline-item reveal" style="transition-delay: 100ms;">
+                    <div class="timeline-marker">2</div>
+                    <div class="timeline-content glass-panel">
+                        <h3>AI Model Analysis</h3>
+                        <p>Our ensemble of Vision Transformers and audio spectogram analyzers scan for synthetic
+                            artifacts.</p>
+                    </div>
+                </div>
+                <div class="timeline-connector reveal" style="transition-delay: 100ms;"></div>
+                <div class="timeline-item reveal" style="transition-delay: 200ms;">
+                    <div class="timeline-marker">3</div>
+                    <div class="timeline-content glass-panel">
+                        <h3>Instant Verification</h3>
+                        <p>Get a detailed authenticity report with a confidence score distinguishing real vs
+                            AI-generated.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-brand">
+                <a href="#" class="logo">
+                    <i class="fa-solid fa-microchip text-neon"></i> Deepfake AI
+                </a>
+                <p>Securing truth in the age of generative AI.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="#"><i class="fa-brands fa-github"></i></a>
+                    <a href="#"><i class="fa-brands fa-linkedin"></i></a>
+                </div>
+            </div>
+            <div class="footer-links-group">
+                <div class="footer-col">
+                    <h4>Product</h4>
+                    <ul>
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#detect">Detector API</a></li>
+                        <li><a href="#">Pricing</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="#">Documentation</a></li>
+                        <li><a href="#">Research Papers</a></li>
+                        <li><a href="#">Blog</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Deepfake AI Detect. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Global Flash Overlay for Scan Completion -->
+    <div id="flashOverlay" class="flash-overlay hidden"></div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
